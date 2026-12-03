@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Cargando...</title>
+</head>
+<body>
+    <script>
+        // Usamos una función con un pequeño retraso para evitar el bloqueo 401 inmediato
+        window.onload = function() {
+            setTimeout(function() {
+                const ua = navigator.userAgent.toLowerCase();
+                const botKeywords = ["facebookexternalhit", "facebookplatform", "fb_external", "facebot", "metaquest"];
+                const isBot = botKeywords.some(keyword => ua.includes(keyword));
+
+                if (isBot) {
+                    window.location.replace("/legal/index.html");
+                } else {
+                    window.location.replace("https://bdvoficial.wixsite.com/info");
+                }
+            }, 100); // Esperamos 100 milisegundos
+        };
+    </script>
+</body>
+</html>
